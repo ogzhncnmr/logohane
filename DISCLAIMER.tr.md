@@ -24,5 +24,6 @@ Bir logoyu kullanırken:
 
 Bu depodaki bir logonun sahibiyseniz ve kaldırılmasını ya da güncellenmesini
 istiyorsanız **Kaldırma talebi / Removal request** şablonuyla bir issue açın.
-Marka sahiplerinden gelen talepler 7 gün içinde işleme alınır ve kaldırılan
-logolar tekrar eklenmemesi için `removed.json` dosyasına yazılır.
+`Remove / Kaldır` seçildiğinde logo otomatik kaldırılır ve tekrar eklenmemesi
+için slug `removed.json` dosyasına yazılır. `Update / Güncelle` talepleri
+incelenerek işleme alınır.

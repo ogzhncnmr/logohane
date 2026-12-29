@@ -23,6 +23,6 @@ When you use a logo:
 ## Removal requests
 
 If you own a logo in this repository and want it removed or updated, open an
-issue with the **Removal request** template. Requests from brand owners are
-handled within 7 days, and removed logos are listed in `removed.json` so they
-are not added again.
+issue with the **Removal request** template. Selecting **Remove / Kaldır**
+automatically removes the logo and records its slug in `removed.json` so it is
+not added again. **Update / Güncelle** requests are reviewed manually.

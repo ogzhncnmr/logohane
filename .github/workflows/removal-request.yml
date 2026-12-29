@@ -1,0 +1,45 @@
+name: Process logo removal request
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  remove-logo:
+    if: contains(github.event.issue.labels.*.name, 'removal-request')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Apply removal request
+        id: removal
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: node scripts/apply-removal-request.js
+      - name: Commit and push removal
+        if: steps.removal.outputs.remove == 'true'
+        run: |
+          if git diff --quiet; then
+            echo "No file changes needed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "logos" "removed.json"
+          git commit -m "Remove logo by request"
+          git push origin HEAD:main
+      - name: Confirm removal
+        if: steps.removal.outputs.remove == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          REPOSITORY: ${{ github.repository }}
+        run: gh issue comment "$ISSUE_NUMBER" --repo "$REPOSITORY" --body "Logo kaldırma talebi otomatik işlendi. Logo dosyaları silindi ve slug removed.json dosyasına eklendi."
