@@ -1,0 +1,11 @@
+{
+  "name": "Zipline",
+  "slug": "zipline",
+  "website": "https://zipline.fast",
+  "source": "https://zipline.fast",
+  "variants": [
+    "default",
+    "symbol"
+  ],
+  "updated": "2027-01-01"
+}
